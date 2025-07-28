@@ -399,7 +399,7 @@ impl DrawTarget {
     }
 }
 
-impl<Backing : AsRef<[u32]> + AsMut<[u32]>> DrawTarget<Backing> {
+impl<Backing : AsRef<[u32]>> DrawTarget<Backing> {
     /// Use an existing backing storage for the bitmap
     ///
     /// The backing store must be the correct size (width*height elements).
@@ -417,7 +417,9 @@ impl<Backing : AsRef<[u32]> + AsMut<[u32]>> DrawTarget<Backing> {
             transform: Transform::identity()
         }
     }
+}
 
+impl<Backing : AsRef<[u32]> + AsMut<[u32]>> DrawTarget<Backing> {
     pub fn width(&self) -> i32 {
         self.width
     }
